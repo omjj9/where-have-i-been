@@ -10,14 +10,14 @@ We bouwen de website in fases: eerst de eenvoudige basis, daarna de extra's.
 
 Het project is aangemaakt met Tailwind CSS. We gebruiken in plaats daarvan Bootstrap.
 
-- [ ] Tailwind verwijderen:
+- [x] Tailwind verwijderen:
   - de pakketten `tailwindcss` en `@tailwindcss/turbopack` uit `package.json`
   - `@import "tailwindcss";` uit `app/globals.css`
   - de Tailwind-instelling uit `next.config.ts`
   - de Tailwind-classes uit de voorbeeldpagina `app/page.tsx` (die vervangen we toch door de kaart)
-- [ ] Bootstrap installeren (`bootstrap` en `react-bootstrap`)
-- [ ] Bootstrap laden in `app/layout.tsx`
-- [ ] Controleren dat de website nog start (`npm run dev`) en bouwt (`npm run build`)
+- [x] Bootstrap installeren (`bootstrap` en `react-bootstrap`)
+- [x] Bootstrap laden in `app/layout.tsx`
+- [x] Controleren dat de website nog start (`npm run dev`) en bouwt (`npm run build`)
 
 ## Fase 1: De kaart
 
