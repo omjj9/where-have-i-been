@@ -1,3 +1,11 @@
+# Afspraken voor dit project
+
+## Zo weinig mogelijk extra dependencies
+
+- Gebruik zo weinig mogelijk extra npm-pakketten. Zoek eerst een oplossing zonder nieuw pakket.
+- Installeer **nooit** zelf een nieuw pakket. Vraag het eerst, en leg uit waarom het nodig is en wat het alternatief zonder pakket is.
+- De pakketten die in de techniektabel van `PLAN.md` staan, zijn al goedgekeurd.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

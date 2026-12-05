@@ -27,14 +27,14 @@ Het project is aangemaakt met Tailwind CSS. We gebruiken in plaats daarvan Boots
 
 ## Fase 2: Locaties toevoegen
 
-- [ ] Op de kaart klikken om een nieuwe locatie te plotten
-- [ ] Er verschijnt een marker op die plek
-- [ ] Er opent een formulier met:
+- [x] Op de kaart klikken om een nieuwe locatie te plotten
+- [x] Er verschijnt een marker op die plek
+- [x] Er opent een formulier met:
   - **Naam** van de plek (bijvoorbeeld "Eiffeltoren")
   - **Beschrijving**
   - **Datum** waarop je er was
   - **Met wie** je er was
-- [ ] Opslaan in de browser, zodat de locatie er nog staat als je de pagina opnieuw opent
+- [x] Opslaan in de browser, zodat de locatie er nog staat als je de pagina opnieuw opent
 
 ## Fase 3: Locaties bekijken, aanpassen en verwijderen
 
