@@ -8,6 +8,7 @@ import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import { useEffect, useState } from "react";
 import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
 import LocatieFormulier, { type FormulierGegevens } from "./LocatieFormulier";
+import FotoBekijker from "./FotoBekijker";
 import LocatiePopup from "./LocatiePopup";
 import VerwijderBevestiging from "./VerwijderBevestiging";
 import { haalLocatiesOp, slaLocatieOp, verwijderLocatie } from "@/lib/opslag";
@@ -44,6 +45,8 @@ export default function Kaart() {
   const [teAanpassen, setTeAanpassen] = useState<Locatie | null>(null);
   // De locatie waarvan gevraagd wordt of je hem echt wilt verwijderen.
   const [teVerwijderen, setTeVerwijderen] = useState<Locatie | null>(null);
+  // De foto's die groot getoond worden, en met welke foto we beginnen.
+  const [bekijken, setBekijken] = useState<{ locatie: Locatie; start: number } | null>(null);
 
   // Haal bij het openen van de pagina de opgeslagen locaties op.
   useEffect(() => {
@@ -123,6 +126,7 @@ export default function Kaart() {
                 kaart?.closePopup();
                 setTeVerwijderen(locatie);
               }}
+              onFotoKlik={(start) => setBekijken({ locatie, start })}
             />
           </Marker>
         ))}
@@ -148,6 +152,15 @@ export default function Kaart() {
           naam={teVerwijderen.naam}
           onVerwijderen={verwijderen}
           onAnnuleren={() => setTeVerwijderen(null)}
+        />
+      )}
+
+      {bekijken && (
+        <FotoBekijker
+          titel={bekijken.locatie.naam}
+          fotos={bekijken.locatie.fotos}
+          start={bekijken.start}
+          onSluiten={() => setBekijken(null)}
         />
       )}
     </>

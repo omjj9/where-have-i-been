@@ -44,9 +44,9 @@ Het project is aangemaakt met Tailwind CSS. We gebruiken in plaats daarvan Boots
 
 ## Fase 4: Foto's
 
-- [ ] Eén of meer foto's uploaden bij een locatie
-- [ ] De foto's bekijken als je op de marker klikt
-- [ ] Een foto weer verwijderen
+- [x] Eén of meer foto's uploaden bij een locatie
+- [x] De foto's bekijken als je op de marker klikt
+- [x] Een foto weer verwijderen
 
 ---
 
@@ -89,6 +89,7 @@ Het project is aangemaakt met Tailwind CSS. We gebruiken in plaats daarvan Boots
 ### Nu: in de browser (IndexedDB)
 - De locaties en foto's worden opgeslagen in de browser zelf.
 - Geen account of database nodig, dus we kunnen snel beginnen.
+- Foto's worden voor het opslaan verkleind tot maximaal 1600 pixels (langste kant), zodat de browser niet vol raakt.
 - Let op: de gegevens staan alleen op het apparaat en in de browser waarmee je ze hebt toegevoegd. Als je de browsergegevens wist, ben je alles kwijt.
 
 ### Voorbereiden op later

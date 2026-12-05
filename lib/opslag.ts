@@ -26,7 +26,9 @@ export async function haalLocatiesOp(): Promise<Locatie[]> {
   const db = await openDatabase();
   return new Promise((resolve, reject) => {
     const verzoek = db.transaction(TABEL, "readonly").objectStore(TABEL).getAll();
-    verzoek.onsuccess = () => resolve(verzoek.result);
+    // Locaties van vóór fase 4 hebben nog geen foto's: geef ze een lege lijst.
+    verzoek.onsuccess = () =>
+      resolve(verzoek.result.map((l: Locatie) => ({ ...l, fotos: l.fotos ?? [] })));
     verzoek.onerror = () => reject(verzoek.error);
   });
 }

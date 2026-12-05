@@ -4,6 +4,9 @@ import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import Modal from "react-bootstrap/Modal";
+import FotoAfbeelding from "./FotoAfbeelding";
+import { verkleinFoto } from "@/lib/fotos";
+import type { Foto } from "@/lib/types";
 
 // De gegevens die je in het formulier invult.
 export type FormulierGegevens = {
@@ -11,6 +14,7 @@ export type FormulierGegevens = {
   beschrijving: string;
   datum: string;
   metWie: string;
+  fotos: Foto[];
 };
 
 type Props = {
@@ -34,10 +38,37 @@ export default function LocatieFormulier({ begin, onOpslaan, onAnnuleren }: Prop
   const [beschrijving, setBeschrijving] = useState(begin?.beschrijving ?? "");
   const [datum, setDatum] = useState(begin?.datum ?? vandaag());
   const [metWie, setMetWie] = useState(begin?.metWie ?? "");
+  const [fotos, setFotos] = useState<Foto[]>(begin?.fotos ?? []);
+  const [fotosBezig, setFotosBezig] = useState(false);
+
+  // Wordt aangeroepen als je foto's hebt gekozen.
+  async function fotosGekozen(event: React.ChangeEvent<HTMLInputElement>) {
+    const gekozen = Array.from(event.target.files ?? []);
+    event.target.value = ""; // zodat je dezelfde foto nog een keer kunt kiezen
+    setFotosBezig(true);
+    const nieuw: Foto[] = [];
+    let mislukt = 0;
+    for (const bestand of gekozen) {
+      try {
+        nieuw.push({ id: crypto.randomUUID(), bestand: await verkleinFoto(bestand) });
+      } catch {
+        mislukt++;
+      }
+    }
+    setFotos((oud) => [...oud, ...nieuw]);
+    setFotosBezig(false);
+    if (mislukt > 0) {
+      alert(`${mislukt} bestand(en) konden niet worden geopend. Kies een JPG- of PNG-foto.`);
+    }
+  }
+
+  function fotoWeghalen(id: string) {
+    setFotos((oud) => oud.filter((f) => f.id !== id));
+  }
 
   function verstuur(event: React.FormEvent) {
     event.preventDefault(); // voorkomt dat de pagina opnieuw laadt
-    onOpslaan({ naam: naam.trim(), beschrijving, datum, metWie });
+    onOpslaan({ naam: naam.trim(), beschrijving, datum, metWie, fotos });
   }
 
   return (
@@ -78,7 +109,7 @@ export default function LocatieFormulier({ begin, onOpslaan, onAnnuleren }: Prop
             />
           </Form.Group>
 
-          <Form.Group controlId="metWie">
+          <Form.Group className="mb-3" controlId="metWie">
             <Form.Label>Met wie was je daar?</Form.Label>
             <Form.Control
               value={metWie}
@@ -86,13 +117,42 @@ export default function LocatieFormulier({ begin, onOpslaan, onAnnuleren }: Prop
               placeholder="Bijvoorbeeld: Sam en Noor"
             />
           </Form.Group>
+
+          <Form.Group controlId="fotos">
+            <Form.Label>Foto&apos;s</Form.Label>
+            {fotos.length > 0 && (
+              <div className="d-flex flex-wrap gap-2 mb-2">
+                {fotos.map((foto, i) => (
+                  <div key={foto.id} className="position-relative">
+                    <FotoAfbeelding
+                      bestand={foto.bestand}
+                      alt={`Foto ${i + 1}`}
+                      className="rounded border"
+                      style={{ width: 80, height: 80, objectFit: "cover" }}
+                    />
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      className="position-absolute top-0 end-0 py-0 px-1"
+                      onClick={() => fotoWeghalen(foto.id)}
+                      aria-label={`Foto ${i + 1} weghalen`}
+                    >
+                      ✕
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )}
+            <Form.Control type="file" accept="image/*" multiple onChange={fotosGekozen} />
+            {fotosBezig && <Form.Text>Foto&apos;s worden verwerkt...</Form.Text>}
+          </Form.Group>
         </Modal.Body>
 
         <Modal.Footer>
           <Button variant="secondary" onClick={onAnnuleren}>
             Annuleren
           </Button>
-          <Button variant="primary" type="submit">
+          <Button variant="primary" type="submit" disabled={fotosBezig}>
             Opslaan
           </Button>
         </Modal.Footer>
