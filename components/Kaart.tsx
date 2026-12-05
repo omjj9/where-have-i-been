@@ -8,7 +8,9 @@ import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import { useEffect, useState } from "react";
 import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
 import LocatieFormulier, { type FormulierGegevens } from "./LocatieFormulier";
-import { haalLocatiesOp, slaLocatieOp } from "@/lib/opslag";
+import LocatiePopup from "./LocatiePopup";
+import VerwijderBevestiging from "./VerwijderBevestiging";
+import { haalLocatiesOp, slaLocatieOp, verwijderLocatie } from "@/lib/opslag";
 import type { Locatie } from "@/lib/types";
 
 // Leaflet vindt zijn eigen marker-plaatjes niet vanzelf in Next.js,
@@ -34,9 +36,14 @@ function KlikOpKaart({ onKlik }: { onKlik: (plek: Plek) => void }) {
 }
 
 export default function Kaart() {
+  const [kaart, setKaart] = useState<L.Map | null>(null);
   const [locaties, setLocaties] = useState<Locatie[]>([]);
   // De plek waar je net hebt geklikt en die nog niet is opgeslagen.
   const [nieuwePlek, setNieuwePlek] = useState<Plek | null>(null);
+  // De locatie die je aan het aanpassen bent.
+  const [teAanpassen, setTeAanpassen] = useState<Locatie | null>(null);
+  // De locatie waarvan gevraagd wordt of je hem echt wilt verwijderen.
+  const [teVerwijderen, setTeVerwijderen] = useState<Locatie | null>(null);
 
   // Haal bij het openen van de pagina de opgeslagen locaties op.
   useEffect(() => {
@@ -45,7 +52,7 @@ export default function Kaart() {
       .catch(() => alert("De opgeslagen locaties konden niet worden geladen."));
   }, []);
 
-  async function opslaan(gegevens: FormulierGegevens) {
+  async function nieuweOpslaan(gegevens: FormulierGegevens) {
     if (!nieuwePlek) return;
     const locatie: Locatie = {
       id: crypto.randomUUID(),
@@ -62,12 +69,37 @@ export default function Kaart() {
     }
   }
 
+  async function aanpassingOpslaan(gegevens: FormulierGegevens) {
+    if (!teAanpassen) return;
+    const aangepast: Locatie = { ...teAanpassen, ...gegevens };
+    try {
+      await slaLocatieOp(aangepast);
+      // Vervang de oude versie door de aangepaste versie.
+      setLocaties((oud) => oud.map((l) => (l.id === aangepast.id ? aangepast : l)));
+      setTeAanpassen(null);
+    } catch {
+      alert("Opslaan is niet gelukt. Probeer het opnieuw.");
+    }
+  }
+
+  async function verwijderen() {
+    if (!teVerwijderen) return;
+    try {
+      await verwijderLocatie(teVerwijderen.id);
+      setLocaties((oud) => oud.filter((l) => l.id !== teVerwijderen.id));
+      setTeVerwijderen(null);
+    } catch {
+      alert("Verwijderen is niet gelukt. Probeer het opnieuw.");
+    }
+  }
+
   return (
     <>
       <MapContainer
         center={BEGINPUNT}
         zoom={BEGINZOOM}
         scrollWheelZoom={true}
+        ref={setKaart}
         style={{ height: "100%", width: "100%" }}
       >
         {/* De kaartafbeeldingen komen van OpenStreetMap. De bronvermelding is verplicht. */}
@@ -80,7 +112,19 @@ export default function Kaart() {
 
         {/* Alle opgeslagen locaties */}
         {locaties.map((locatie) => (
-          <Marker key={locatie.id} position={[locatie.lat, locatie.lng]} />
+          <Marker key={locatie.id} position={[locatie.lat, locatie.lng]}>
+            <LocatiePopup
+              locatie={locatie}
+              onAanpassen={() => {
+                kaart?.closePopup();
+                setTeAanpassen(locatie);
+              }}
+              onVerwijderen={() => {
+                kaart?.closePopup();
+                setTeVerwijderen(locatie);
+              }}
+            />
+          </Marker>
         ))}
 
         {/* De nieuwe plek, zolang het formulier open is */}
@@ -88,7 +132,23 @@ export default function Kaart() {
       </MapContainer>
 
       {nieuwePlek && (
-        <LocatieFormulier onOpslaan={opslaan} onAnnuleren={() => setNieuwePlek(null)} />
+        <LocatieFormulier onOpslaan={nieuweOpslaan} onAnnuleren={() => setNieuwePlek(null)} />
+      )}
+
+      {teAanpassen && (
+        <LocatieFormulier
+          begin={teAanpassen}
+          onOpslaan={aanpassingOpslaan}
+          onAnnuleren={() => setTeAanpassen(null)}
+        />
+      )}
+
+      {teVerwijderen && (
+        <VerwijderBevestiging
+          naam={teVerwijderen.naam}
+          onVerwijderen={verwijderen}
+          onAnnuleren={() => setTeVerwijderen(null)}
+        />
       )}
     </>
   );

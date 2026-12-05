@@ -14,6 +14,8 @@ export type FormulierGegevens = {
 };
 
 type Props = {
+  // Bij aanpassen: de gegevens die al bekend zijn. Bij een nieuwe locatie: leeg.
+  begin?: FormulierGegevens;
   onOpslaan: (gegevens: FormulierGegevens) => void;
   onAnnuleren: () => void;
 };
@@ -26,12 +28,12 @@ function vandaag(): string {
   return `${nu.getFullYear()}-${maand}-${dag}`;
 }
 
-// Een pop-upvenster om de gegevens van een nieuwe locatie in te vullen.
-export default function LocatieFormulier({ onOpslaan, onAnnuleren }: Props) {
-  const [naam, setNaam] = useState("");
-  const [beschrijving, setBeschrijving] = useState("");
-  const [datum, setDatum] = useState(vandaag);
-  const [metWie, setMetWie] = useState("");
+// Een pop-upvenster om de gegevens van een locatie in te vullen of aan te passen.
+export default function LocatieFormulier({ begin, onOpslaan, onAnnuleren }: Props) {
+  const [naam, setNaam] = useState(begin?.naam ?? "");
+  const [beschrijving, setBeschrijving] = useState(begin?.beschrijving ?? "");
+  const [datum, setDatum] = useState(begin?.datum ?? vandaag());
+  const [metWie, setMetWie] = useState(begin?.metWie ?? "");
 
   function verstuur(event: React.FormEvent) {
     event.preventDefault(); // voorkomt dat de pagina opnieuw laadt
@@ -42,7 +44,7 @@ export default function LocatieFormulier({ onOpslaan, onAnnuleren }: Props) {
     <Modal show onHide={onAnnuleren} centered>
       <Form onSubmit={verstuur}>
         <Modal.Header closeButton>
-          <Modal.Title>Nieuwe locatie</Modal.Title>
+          <Modal.Title>{begin ? "Locatie aanpassen" : "Nieuwe locatie"}</Modal.Title>
         </Modal.Header>
 
         <Modal.Body>

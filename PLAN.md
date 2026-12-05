@@ -38,9 +38,9 @@ Het project is aangemaakt met Tailwind CSS. We gebruiken in plaats daarvan Boots
 
 ## Fase 3: Locaties bekijken, aanpassen en verwijderen
 
-- [ ] Op een marker klikken om de gegevens te zien
-- [ ] Knop **Aanpassen**: de gegevens wijzigen
-- [ ] Knop **Verwijderen**: de locatie weghalen (met de vraag "Weet je het zeker?")
+- [x] Op een marker klikken om de gegevens te zien
+- [x] Knop **Aanpassen**: de gegevens wijzigen
+- [x] Knop **Verwijderen**: de locatie weghalen (met de vraag "Weet je het zeker?")
 
 ## Fase 4: Foto's
 

@@ -41,3 +41,14 @@ export async function slaLocatieOp(locatie: Locatie): Promise<void> {
     transactie.onerror = () => reject(transactie.error);
   });
 }
+
+// Verwijdert de locatie met dit id.
+export async function verwijderLocatie(id: string): Promise<void> {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const transactie = db.transaction(TABEL, "readwrite");
+    transactie.objectStore(TABEL).delete(id);
+    transactie.oncomplete = () => resolve();
+    transactie.onerror = () => reject(transactie.error);
+  });
+}
