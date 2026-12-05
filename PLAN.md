@@ -21,9 +21,9 @@ Het project is aangemaakt met Tailwind CSS. We gebruiken in plaats daarvan Boots
 
 ## Fase 1: De kaart
 
-- [ ] Een kaart die de hele pagina vult
-- [ ] Inzoomen en uitzoomen (met de knoppen, het scrollwiel of twee vingers op een telefoon)
-- [ ] Over de kaart slepen om te verschuiven
+- [x] Een kaart die de hele pagina vult
+- [x] Inzoomen en uitzoomen (met de knoppen, het scrollwiel of twee vingers op een telefoon)
+- [x] Over de kaart slepen om te verschuiven
 
 ## Fase 2: Locaties toevoegen
 
