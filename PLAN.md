@@ -95,3 +95,18 @@ Het project is aangemaakt met Tailwind CSS. We gebruiken in plaats daarvan Boots
 ### Voorbereiden op later
 - We zetten alle code voor opslaan, ophalen, aanpassen en verwijderen in **één apart bestand** (bijvoorbeeld `lib/opslag.ts`).
 - Als we later overstappen op een database, hoeven we alleen dat bestand te vervangen. De rest van de website blijft hetzelfde.
+
+---
+
+## Testgegevens
+
+Met het script `scripts/dummy-locaties.js` laad je 20 dummy-locaties in de browser. Uitleg staat bovenaan het bestand.
+
+### Foto's bij de dummy-locaties
+
+- [x] Eigen testfoto's komen in de map `public/dummy-fotos/`
+- [x] Die map komt in `.gitignore`, zodat de foto's niet op GitHub en niet op de echte website komen. Ze staan alleen op je eigen computer.
+- [x] In het script krijgt elke dummy-locatie een lijst met bestandsnamen, bijvoorbeeld `fotos: ["eiffeltoren-1.jpg", "eiffeltoren-2.jpg"]`. Je zet foto's met precies die namen in de map. (Het script kan niet zelf in de map kijken, daarom staan de namen in het script.)
+- [x] Het script haalt de foto's op en verkleint ze op dezelfde manier als de website (maximaal 1600 pixels).
+- [x] Ontbreekt een foto in de map, dan slaat het script die over en meldt het welke foto mist. De rest wordt gewoon ingeladen.
+- [x] Bovenaan het script komt uitleg over waar de foto's moeten staan en hoe ze moeten heten

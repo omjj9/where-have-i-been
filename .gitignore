@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# eigen testfoto's voor scripts/dummy-locaties.js (niet op GitHub of de website)
+/public/dummy-fotos/
