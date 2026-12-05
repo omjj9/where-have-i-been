@@ -9,7 +9,7 @@ const Kaart = dynamic(() => import("./Kaart"), {
   ssr: false,
   loading: () => (
     <div className="d-flex h-100 align-items-center justify-content-center">
-      <Spinner animation="border" role="status">
+      <Spinner animation="border" variant="primary" role="status">
         <span className="visually-hidden">Kaart laden...</span>
       </Spinner>
     </div>

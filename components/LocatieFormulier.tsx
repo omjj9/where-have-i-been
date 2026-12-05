@@ -121,7 +121,7 @@ export default function LocatieFormulier({ begin, onOpslaan, onAnnuleren }: Prop
           <Form.Group controlId="fotos">
             <Form.Label>Foto&apos;s</Form.Label>
             {fotos.length > 0 && (
-              <div className="d-flex flex-wrap gap-2 mb-2">
+              <div className="d-flex flex-wrap gap-3 mb-3 pt-1">
                 {fotos.map((foto, i) => (
                   <div key={foto.id} className="position-relative">
                     <FotoAfbeelding
@@ -130,15 +130,15 @@ export default function LocatieFormulier({ begin, onOpslaan, onAnnuleren }: Prop
                       className="rounded border"
                       style={{ width: 80, height: 80, objectFit: "cover" }}
                     />
-                    <Button
-                      variant="danger"
-                      size="sm"
-                      className="position-absolute top-0 end-0 py-0 px-1"
+                    {/* type="button", anders verstuurt deze knop het formulier */}
+                    <button
+                      type="button"
+                      className="foto-weghalen"
                       onClick={() => fotoWeghalen(foto.id)}
                       aria-label={`Foto ${i + 1} weghalen`}
                     >
                       ✕
-                    </Button>
+                    </button>
                   </div>
                 ))}
               </div>

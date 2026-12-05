@@ -1,6 +1,266 @@
-/* Eigen opmaak. Bootstrap wordt geladen in app/layout.tsx. */
+/* Eigen opmaak. Bootstrap wordt geladen in app/layout.tsx, dit bestand daarna. */
+
+/* ============================================================
+   KLEUREN EN LETTERTYPES
+   Pas hier de kleuren aan, dan verandert de hele website mee.
+   ============================================================ */
+:root {
+  --roze: #ff4fa3;
+  --roze-rgb: 255, 79, 163; /* dezelfde kleur, maar als losse getallen */
+  --roze-donker: #e8368c; /* voor als je over een knop beweegt */
+  --roze-licht: #ff9ccb; /* voor het kleurverloop */
+  --roze-zacht: #fff0f6; /* achtergrond van vensters en wolkjes */
+  --roze-rand: #ffd1e6; /* lijntjes en randen */
+  --paars: #4a1d3f; /* tekstkleur */
+  --framboos: #c2185b; /* voor verwijderen, in plaats van rood */
+  --framboos-rgb: 194, 24, 91;
+  --framboos-donker: #9c1349; /* voor als je over een verwijderknop beweegt */
+  --schaduw: 0 10px 30px rgba(var(--roze-rgb), 0.25);
+  --font-tekst: var(--font-quicksand), system-ui, sans-serif;
+  --font-titel: var(--font-pacifico), cursive;
+
+  /* Bootstrap gebruikt deze variabelen voor zijn kleuren en vormen */
+  --bs-primary: var(--roze);
+  --bs-primary-rgb: var(--roze-rgb);
+  --bs-danger: var(--framboos);
+  --bs-danger-rgb: var(--framboos-rgb);
+  --bs-body-color: var(--paars);
+  --bs-body-bg: var(--roze-zacht);
+  --bs-body-font-family: var(--font-tekst);
+  --bs-link-color: var(--roze);
+  --bs-link-color-rgb: var(--roze-rgb);
+  --bs-link-hover-color: var(--roze-donker);
+  --bs-border-color: var(--roze-rand);
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-lg: 1.25rem;
+  --bs-focus-ring-color: rgba(var(--roze-rgb), 0.25);
+}
 
 html,
 body {
   height: 100%;
+}
+
+/* ============================================================
+   KNOPPEN
+   ============================================================ */
+.btn {
+  --bs-btn-border-radius: 50rem; /* helemaal rond: pilvorm */
+  --bs-btn-font-weight: 600;
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
+}
+
+.btn-sm {
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--roze);
+  --bs-btn-border-color: var(--roze);
+  --bs-btn-hover-bg: var(--roze-donker);
+  --bs-btn-hover-border-color: var(--roze-donker);
+  --bs-btn-active-bg: var(--roze-donker);
+  --bs-btn-active-border-color: var(--roze-donker);
+  --bs-btn-disabled-bg: var(--roze-licht);
+  --bs-btn-disabled-border-color: var(--roze-licht);
+  --bs-btn-focus-shadow-rgb: var(--roze-rgb);
+  box-shadow: 0 4px 12px rgba(var(--roze-rgb), 0.35);
+}
+
+/* "Annuleren": zachtroze in plaats van grijs */
+.btn-secondary {
+  --bs-btn-color: var(--paars);
+  --bs-btn-bg: #fde2ef;
+  --bs-btn-border-color: #fde2ef;
+  --bs-btn-hover-color: var(--paars);
+  --bs-btn-hover-bg: var(--roze-rand);
+  --bs-btn-hover-border-color: var(--roze-rand);
+  --bs-btn-active-color: var(--paars);
+  --bs-btn-active-bg: var(--roze-rand);
+  --bs-btn-active-border-color: var(--roze-rand);
+}
+
+/* Verwijderknoppen: framboos in plaats van rood */
+.btn-danger {
+  --bs-btn-bg: var(--framboos);
+  --bs-btn-border-color: var(--framboos);
+  --bs-btn-hover-bg: var(--framboos-donker);
+  --bs-btn-hover-border-color: var(--framboos-donker);
+  --bs-btn-active-bg: var(--framboos-donker);
+  --bs-btn-active-border-color: var(--framboos-donker);
+  --bs-btn-focus-shadow-rgb: var(--framboos-rgb);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--framboos);
+  --bs-btn-border-color: var(--framboos);
+  --bs-btn-hover-bg: var(--framboos);
+  --bs-btn-hover-border-color: var(--framboos);
+  --bs-btn-active-bg: var(--framboos-donker);
+  --bs-btn-active-border-color: var(--framboos-donker);
+  --bs-btn-focus-shadow-rgb: var(--framboos-rgb);
+}
+
+/* ============================================================
+   FORMULIEREN
+   ============================================================ */
+.form-label {
+  font-weight: 600;
+}
+
+/* Witte invulvelden, zodat ze opvallen in het roze venster */
+.form-control {
+  background-color: white;
+}
+
+.form-control:focus {
+  border-color: var(--roze);
+  box-shadow: 0 0 0 0.25rem rgba(var(--roze-rgb), 0.25);
+}
+
+/* De knop "Bestanden kiezen" bij foto's */
+.form-control::file-selector-button {
+  background-color: var(--roze-zacht);
+  color: var(--paars);
+  font-weight: 600;
+}
+
+/* Rond wit knopje met framboos ✕ om een foto weg te halen */
+.foto-weghalen {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem; /* half over de hoek van de foto */
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: var(--framboos);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.6rem;
+  box-shadow: 0 2px 8px rgba(var(--framboos-rgb), 0.35);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.foto-weghalen:hover,
+.foto-weghalen:focus-visible {
+  background: var(--framboos);
+  color: white;
+}
+
+/* ============================================================
+   VENSTERS (formulier, foto's bekijken, "Weet je het zeker?")
+   ============================================================ */
+.modal-content {
+  border: none;
+  border-radius: 1.5rem;
+  box-shadow: var(--schaduw);
+  overflow: hidden; /* zodat de roze kop ook rond is */
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--roze), var(--roze-licht));
+  color: white;
+  border-bottom: none;
+}
+
+.modal-title {
+  font-family: var(--font-titel);
+  font-weight: 400;
+}
+
+/* Wit kruisje op de roze kop */
+.modal-header .btn-close {
+  filter: invert(1) grayscale(1) brightness(2);
+  opacity: 0.9;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--roze-rand);
+}
+
+/* ============================================================
+   DE KAART
+   De opmaak van Leaflet wordt ná dit bestand geladen. Daarom
+   beginnen deze regels met "html", zodat ze toch winnen.
+   ============================================================ */
+html .leaflet-container {
+  font-family: var(--font-tekst);
+}
+
+/* Roze markers: we draaien de kleur van de blauwe marker naar roze */
+html .leaflet-marker-icon {
+  filter: hue-rotate(120deg) saturate(1.6) brightness(1.1);
+}
+
+/* Zoomknoppen */
+.leaflet-bar {
+  border: none !important;
+  border-radius: 1rem !important;
+  overflow: hidden;
+  box-shadow: var(--schaduw) !important;
+}
+
+.leaflet-bar a {
+  color: var(--roze) !important;
+  font-weight: 700;
+}
+
+.leaflet-bar a:hover {
+  background-color: var(--roze-zacht) !important;
+}
+
+/* Het wolkje bij een marker */
+html .leaflet-popup-content-wrapper {
+  background: var(--roze-zacht);
+  color: var(--paars);
+  border-radius: 1.25rem;
+  box-shadow: var(--schaduw);
+}
+
+html .leaflet-popup-content {
+  font-size: 0.9rem;
+}
+
+html .leaflet-popup-tip {
+  background: var(--roze-zacht);
+}
+
+.popup-titel {
+  font-family: var(--font-titel);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--roze);
+}
+
+/* ============================================================
+   TITELKAARTJE linksboven op de kaart
+   ============================================================ */
+.titel-kaartje {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1000; /* boven de kaart, onder de vensters */
+  max-width: calc(100% - 6rem); /* ruimte laten voor de zoomknoppen */
+  padding: 0.75rem 1.25rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px); /* de kaart erachter wordt wazig */
+  border-radius: 1.25rem;
+  box-shadow: var(--schaduw);
+}
+
+.titel-kaartje h1 {
+  font-family: var(--font-titel);
+  font-size: 1.8rem;
+  color: var(--roze);
+  margin: 0;
+}
+
+.titel-kaartje p {
+  margin: 0;
+  font-size: 0.9rem;
 }

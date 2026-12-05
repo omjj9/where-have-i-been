@@ -26,7 +26,7 @@ function mooieDatum(datum: string): string {
 export default function LocatiePopup({ locatie, onAanpassen, onVerwijderen, onFotoKlik }: Props) {
   return (
     <Popup>
-      <h6 className="mb-1">{locatie.naam}</h6>
+      <h6 className="popup-titel mb-1">{locatie.naam}</h6>
       {locatie.datum && <div className="text-muted small">{mooieDatum(locatie.datum)}</div>}
       {locatie.beschrijving && (
         // pre-line: enters in de beschrijving blijven zichtbaar

@@ -48,6 +48,40 @@ Het project is aangemaakt met Tailwind CSS. We gebruiken in plaats daarvan Boots
 - [x] De foto's bekijken als je op de marker klikt
 - [x] Een foto weer verwijderen
 
+## Fase 5: Styling (girly en cool)
+
+**Kleuren**
+- [x] Roze als hoofdkleur (Bootstrap `primary`): **#FF4FA3** (felroze). Alle knoppen, links en focusranden worden roze.
+- [x] Zachtroze als achtergrondkleur voor vensters en wolkjes: **#FFF0F6**
+- [x] Donkerpaars in plaats van zwart voor tekst: **#4A1D3F**
+- [x] Rode "Verwijderen"-knoppen blijven rood, zodat duidelijk is dat het gevaarlijk is
+
+**Lettertypes** (via `next/font`, dat zit al in Next.js, dus geen extra pakket)
+- [x] **Quicksand** voor alle tekst: rond en vriendelijk
+- [x] **Pacifico** (sierlijk handschrift) voor de titel "Where Have I Been" en de titels van vensters
+
+**Nieuw: titel op de kaart**
+- [x] Een zwevend kaartje linksboven op de kaart met de titel "Where Have I Been" in Pacifico, met een kleine uitleg: "Klik op de kaart om een plek toe te voegen"
+- [x] De zoomknoppen van de kaart staan daarvoor rechtsboven
+
+**Vensters, wolkjes en knoppen**
+- [x] Rondere hoeken, zachte roze schaduw
+- [x] Vensters (formulier, foto's bekijken, "Weet je het zeker?") krijgen een kop met een roze kleurverloop
+- [x] Knoppen helemaal rond (pilvorm)
+- [x] Het wolkje bij een marker krijgt dezelfde stijl: rond, zachtroze, roze schaduw
+
+**Markers**
+- [x] Alle markers roze in plaats van blauw, zodat ze bij de stijl passen (met een CSS-filter op de bestaande marker, geen nieuwe plaatjes). Zelf een kleur per marker kiezen blijft bij "Later".
+
+**Waar komt het**
+- [x] Alle kleuren als CSS-variabelen bovenaan `app/globals.css`, zodat je ze op één plek kunt aanpassen
+- [x] Lettertypes in `app/layout.tsx`
+
+**Verwijderen in framboos in plaats van rood**
+- [x] Nieuwe kleur `--framboos: #C2185B` voor alles wat met verwijderen te maken heeft (Bootstrap `danger`). Past bij het roze, maar is duidelijk anders dan felroze "Opslaan".
+- [x] De knop "Verwijderen" in het wolkje (omrand) en in "Weet je het zeker?" (vol) worden framboos
+- [x] De kruisjes op de foto's in het formulier worden kleine ronde witte knopjes met een framboos ✕ en een zachte schaduw, half over de hoek van de foto. Als je eroverheen beweegt, worden ze framboos met een wit ✕.
+
 ---
 
 ## Later (extra's)

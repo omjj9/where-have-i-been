@@ -21,7 +21,7 @@ export default function FotoBekijker({ titel, fotos, start, onSluiten }: Props) 
       <Modal.Header closeButton>
         <Modal.Title>{titel}</Modal.Title>
       </Modal.Header>
-      <Modal.Body className="bg-dark p-0">
+      <Modal.Body className="p-0" style={{ background: "var(--paars)" }}>
         <Carousel
           defaultActiveIndex={start}
           interval={null} // niet vanzelf doorbladeren

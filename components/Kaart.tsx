@@ -6,7 +6,7 @@ import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import { useEffect, useState } from "react";
-import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
+import { MapContainer, Marker, TileLayer, useMapEvents, ZoomControl } from "react-leaflet";
 import LocatieFormulier, { type FormulierGegevens } from "./LocatieFormulier";
 import FotoBekijker from "./FotoBekijker";
 import LocatiePopup from "./LocatiePopup";
@@ -101,6 +101,7 @@ export default function Kaart() {
       <MapContainer
         center={BEGINPUNT}
         zoom={BEGINZOOM}
+        zoomControl={false} // we zetten de zoomknoppen zelf rechtsboven, linksboven staat de titel
         scrollWheelZoom={true}
         ref={setKaart}
         style={{ height: "100%", width: "100%" }}
@@ -110,6 +111,7 @@ export default function Kaart() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bijdragers'
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+        <ZoomControl position="topright" />
 
         <KlikOpKaart onKlik={setNieuwePlek} />
 
